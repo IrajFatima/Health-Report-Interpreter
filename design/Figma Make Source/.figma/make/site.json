@@ -1,0 +1,10 @@
+{
+  "description": "Helps people understand lab, imaging, and other medical reports in plain English, highlighting key findings, terminology, and questions to discuss with a healthcare professional.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

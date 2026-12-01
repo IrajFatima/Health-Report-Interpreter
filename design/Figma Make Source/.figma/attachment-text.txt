@@ -1,0 +1,1156 @@
+status: exited
+stdout file: /figaro/tool-output/bash/1/stdout (89086 bytes)
+stderr file: /figaro/tool-output/bash/1/stderr (0 bytes)
+exit code: 0
+
+OUTPUT TRUNCATED: the head-and-tail previews below are INCOMPLETE; the middle is omitted. Complete output is saved at the stdout/stderr paths above. If your task depends on omitted content, you MUST use `read` on the relevant file and follow its continuation offsets through the required content before generating or changing code. Do not guess or infer omitted content from the preview. Reading with bash again can truncate again.
+
+--- stdout (head + tail; full output in file above) ---
+# figma-make-app
+
+React + Vite + Tailwind CSS project running inside Figma Make.
+
+## Development Server
+
+A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+
+- Preview URL: The user can access the running app through the preview panel
+- Hot reload: Changes to source files are reflected immediately
+
+## Project Structure
+
+This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+
+- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
+- `src/App.tsx` - Primary application component and the usual starting point for UI work
+- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
+- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
+- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
+- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
+- `.mise.toml` - Toolchain versions for Node.js and pnpm
+
+## Dependencies
+
+- Runtime: React 19 and React DOM 19
+- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
+- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
+- Formatting: oxfmt
+
+## Styling
+
+This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+
+`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+
+Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+
+## Code quality
+
+- Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
+- Ensure JSX tags are closed and braces are balanced.
+- Export components as default exports.
+export default function App() {
+  return <div className="min-h-screen flex items-center justify-center"></div>
+}
+@import 'tailwindcss';
+
+DOCUMENT /tmp/attachments/7584e4c5_07_RequirementsAndToBeTaskAnalysis.docx
+HEALTH REPORT INTERPRETER
+USER REQUIREMENTS AND TO-BE TASK ANALYSIS
+Human-Computer Interaction Development Project
+Final-Year BS Software Engineering
+Student Name
+Iraj Fatima
+Roll Number
+BSEF23M502
+Department
+Software Engineering
+Contents
+List of Abbreviations3
+1. Introduction4
+1.1 Purpose of This Document4
+1.2 Project Overview4
+1.3 Project Objectives4
+1.4 Proposed Technology Stack5
+1.5 A2UI Architectural and Interaction Requirement5
+2. Project Scope6
+2.1 In Scope6
+2.2 Out of Scope6
+3. Research-Based Requirement Justification6
+3.1 Research Methodology6
+3.2 Summary of Relevant Research Findings7
+3.3 Research Limitations8
+3.4 Research-to-Design Justification Matrix8
+4. User Stories9
+5. Functional Requirements9
+6. Non-Functional Requirements14
+7. Requirements Prioritisation — MoSCoW18
+8. Requirements Traceability Matrix19
+9. Introduction to the To-Be Task Model20
+10. To-Be Hierarchical Task Analysis (HTA)21
+10.1 Top-Level Goal and Task Hierarchy21
+10.2 To-Be HTA Hierarchy Diagrams22
+11. To-Be Task Plans23
+12. As-Is vs To-Be Comparison24
+13. Design Implications25
+14. Conclusion25
+List of Abbreviations
+Abbreviation
+Full Term
+A2UI
+Agent-to-UI (Structured Agent-to-User-Interface Message Architecture)
+AI
+Artificial Intelligence
+ECG
+Electrocardiogram
+FR
+Functional Requirement
+HCI
+Human-Computer Interaction
+HTA
+Hierarchical Task Analysis
+LLM
+Large Language Model
+MoSCoW
+Must Have, Should Have, Could Have, Won't Have
+NFR
+Non-Functional Requirement
+OCR
+Optical Character Recognition
+PDF
+Portable Document Format
+STN
+State Transition Network
+UI
+User Interface
+US
+User Story
+WCAG
+Web Content Accessibility Guidelines
+1. Introduction
+1.1 Purpose of This Document
+This document defines the user requirements, functional and non-functional specifications, prioritisation, traceability, and To-Be task model for Health Report Interpreter, an individual final-year BS Software Engineering Human-Computer Interaction (HCI) development project. Specifically, it establishes what the application must achieve, the constraints and quality attributes it must satisfy, the relative priority of its capabilities, and the structured task sequence users will follow when interacting with the proposed system.
+In the broader HCI engineering lifecycle, this specification bridges the gap between current-state (As-Is) user research and the subsequent interaction design phase. By grounding every requirement in empirical survey findings and mapping it to pain points identified in the As-Is Hierarchical Task Analysis (HTA), this document provides a verifiable baseline for deriving user flows, State Transition Networks (STNs), low-fidelity wireframes, and a high-fidelity interactive prototype.
+1.2 Project Overview
+Health Report Interpreter is an AI-assisted web application designed to help patients, caregivers, and everyday readers understand medical documents through clear, simple-English explanations and structured information presentation. Rather than replacing clinical expertise, the system acts as an informational bridge that reduces confusion caused by unfamiliar medical terminology, abbreviations, numerical values, findings, observations, and conclusions.
+The application is intended to support multiple types of medical documents:
+Laboratory and blood test reports
+Radiology and medical imaging reports
+Diagnostic and specialist reports
+Medical prescriptions
+Hospital discharge summaries
+ECG reports
+General medical screening reports
+Users will be able to upload supported medical reports, review extracted text before interpretation, receive structured plain-language explanations, distinguish original source text from AI-generated commentary, and prepare targeted questions for discussion with qualified healthcare professionals.
+1.3 Project Objectives
+The development of Health Report Interpreter is guided by eight core objectives:
+Make medical report information easier to understand for non-specialist users.
+Explain unfamiliar medical terminology and abbreviations in simple English.
+Present important report findings in a clear, structured format.
+Explain numerical values and reference ranges when available in the source report.
+Reduce uncertainty and anxiety caused by difficult medical language.
+Help users prepare relevant questions for healthcare professionals.
+Maintain transparency regarding AI-generated content, uncertainty, and system limitations.
+Provide an accessible, readable, and understandable user interface.
+1.4 Proposed Technology Stack
+Table 1 summarises the proposed technology stack for Health Report Interpreter.
+Component
+Proposed Technology
+Role in System
+Frontend
+React
+Interactive client interface, review screens, and component rendering
+Backend
+FastAPI
+API orchestration, file handling, extraction pipeline, and agent coordination
+AI Processing
+AI/LLM-based report interpretation
+Generating structured, plain-language explanations and suggested questions
+Document Processing
+Text extraction and OCR where required
+Extracting readable text from native PDFs, scanned documents, and images
+UI Architecture
+A2UI (Agent-to-UI)
+Decoupled structured message protocol between AI agents and the frontend
+Data Presentation
+Predefined React component catalogue
+Trusted, deterministic rendering of structured UI messages
+Table 1: Proposed technology stack for Health Report Interpreter.
+1.5 A2UI Architectural and Interaction Requirement
+A central architectural and interaction requirement of this project is the implementation of an Agent-to-UI (A2UI) approach rather than free-form text generation or AI-generated executable code. Under the A2UI model:
+AI agents produce structured UI messages (schema-validated JSON payloads) rather than unstructured prose alone.
+These structured messages explicitly describe the clinical information, uncertainty flags, source references, and the UI components required to present them.
+The React frontend interprets the incoming structured messages and maps each message element to a predefined, trusted React component catalogue (e.g., summary cards, terminology badges, value-range indicators, source-comparison panels, and uncertainty callouts).
+The AI must not generate arbitrary executable frontend code (such as raw HTML, JavaScript, or JSX).
+Treating A2UI as a core interaction requirement ensures predictable visual hierarchy, consistent accessibility compliance, strict separation between source content and AI explanations, and safe, deterministic rendering across diverse medical report types.
+2. Project Scope
+2.1 In Scope
+The current iteration of Health Report Interpreter includes the following capabilities:
+Uploading medical reports in supported PDF and image formats.
+Extracting readable text from uploaded documents (using direct text extraction or OCR where required).
+Displaying extracted text for user review and correction (where supported) prior to interpretation.
+Explaining medical terminology and abbreviations in simple English.
+Generating a structured summary of the uploaded report.
+Explaining findings and observations grounded in the source report.
+Explaining numerical values, units, and reference ranges when present and readable in the source report.
+Presenting structured explanations via the A2UI predefined React component catalogue.
+Identifying and communicating incomplete, unreadable, or uncertain extracted content.
+Helping users prepare questions for discussion with healthcare professionals.
+Communicating AI limitations, non-diagnostic boundaries, and privacy/data-handling practices.
+2.2 Out of Scope
+The following capabilities are explicitly excluded from Health Report Interpreter:
+Diagnosing medical conditions or diseases.
+Recommending medications, treatments, or dosage adjustments.
+Replacing qualified healthcare professionals or clinical consultations.
+Making autonomous clinical decisions.
+Guaranteeing the clinical correctness or completeness of AI-generated interpretations.
+Determining medical emergencies or providing definitive clinical urgency assessments.
+Informational Support vs. Medical Diagnosis: Health Report Interpreter is strictly an informational and educational support tool designed to clarify existing report language. It does not perform medical diagnosis, clinical triage, or treatment planning, and all explanations must be framed as plain-language aids to support—never substitute for—professional medical advice.
+3. Research-Based Requirement Justification
+3.1 Research Methodology
+The requirements in this specification are informed by self-reported user research conducted via an online Google Forms questionnaire comprising 18 questions completed by 12 participants. No formal task observation sessions or recorded interviews were conducted. Accordingly, the findings represent self-reported experiences and preferences rather than observed behavioural metrics.
+3.2 Summary of Relevant Research Findings
+Tables 2, 3, and 4 summarise the quantitative and qualitative findings from the 12-participant questionnaire.
+Research Finding
+Result
+Participants who had helped someone else understand a medical report
+12 / 12
+Participants who had personally received or read a medical report
+11 / 12
+Participants who reported feeling confused, worried, or uncertain
+8 Yes, 4 Maybe
+Participants who often or always helped others understand reports
+6 / 12
+Participants who rated the proposed system's usefulness as 4 or 5 (out of 5)
+9 / 12
+Participants who preferred explanations in simple English
+11 / 12
+Participants who preferred icons or illustrations for presenting information
+7 / 12
+Table 2: Overall participant experience and preference findings (N = 12).
+Most Confusing Report Element
+Participants (out of 12)
+Most Requested Feature
+Participants (out of 12)
+Medical terminology
+8
+Automatic text extraction
+10
+Findings and observations
+7
+Explanation of observations and conclusions
+9
+Numerical values
+7
+Explanation of numerical values and ranges
+7
+Abbreviations
+7
+Upload image / PDF
+6
+Test names and procedures
+5
+Explanation of medical terminology
+6
+Doctor conclusions
+5
+Report summarisation
+6
+Recommendations and follow-up
+5
+—
+—
+Table 3: Most confusing report elements and most requested features reported by participants.
+In addition to the structured counts above, participants expressed recurring concerns regarding AI misunderstanding of clinical context, potentially misleading or overly alarming explanations, document extraction difficulties, user over-reliance on AI outputs, and privacy and security of sensitive medical files.
+3.3 Research Limitations
+To maintain academic rigour, the following limitations of the user research are explicitly acknowledged:
+Small sample size: Only 12 participants completed the questionnaire, limiting statistical generalisability.
+Self-reported data: All findings reflect participants' perceptions and recall rather than verified comprehension tests.
+Absence of observational study: No formal usability observation or recorded think-aloud sessions were conducted.
+Individual variance: The survey does not establish that every participant experienced every reported difficulty.
+Design implication: The requirements derived from this data should be treated as informed design decisions rather than universal claims about all medical report users.
+3.4 Research-to-Design Justification Matrix
+Table 4 maps the empirical research findings to the resulting design needs for Health Report Interpreter.
+Research Finding
+Evidence
+Resulting Design Need
+Medical terminology and abbreviation confusion
+8/12 cited terminology; 7/12 cited abbreviations
+Simple-English terminology and abbreviation explanations
+Findings and observations confusion
+7/12 cited findings/observations; 9/12 requested explanation
+Structured explanation of report findings and observations
+Numerical-value and range confusion
+7/12 cited numerical values; 7/12 requested range explanations
+Contextual presentation of values, units, and reference ranges
+Demand for automatic text extraction
+10/12 requested automatic extraction; 6/12 requested PDF/image upload
+Automated document text extraction with OCR and user review
+Preference for simple English
+11/12 preferred simple English; 6/12 requested summarisation
+Plain-language interface, summaries, and explanations
+AI reliability and over-reliance concerns
+Qualitative concerns on misunderstanding, alarming text, over-reliance
+Source transparency, uncertainty communication, and safety boundaries
+Privacy and security concerns
+Qualitative concerns regarding sensitive medical report data
+Clear privacy, retention, and data-handling information
+Preference for visual presentation
+7/12 preferred icons or illustrations
+Clear visual hierarchy, structured A2UI cards, and supportive icons
+Table 4: Research-based requirement justification matrix.
+4. User Stories
+The following user stories capture the core functional needs from the perspective of primary users (patients and caregivers).
+US-01 (Report Upload): As a patient or caregiver, I want to upload a medical report in PDF or image format, so that I can use the application with the document format I already have.
+US-02 (Text Extraction): As a user, I want the system to automatically extract text from my uploaded report, so that I do not have to manually retype complex medical content.
+US-03 (Extraction Review): As a user, I want to review the extracted text before it is interpreted, so that I can verify the system read my report accurately.
+US-04 (Extraction Correction): As a user, I want to correct minor extraction errors where supported, so that inaccurate OCR text does not lead to misleading explanations.
+US-05 (Terminology & Abbreviations): As a non-medical user, I want unfamiliar medical terms and abbreviations explained in simple English, so that I can understand what the report is referring to.
+US-06 (Findings & Observations): As a user, I want report findings and observations explained in a structured format, so that I can grasp the key points without feeling overwhelmed.
+US-07 (Numerical Values & Ranges): As a user, I want numerical values, units, and reference ranges explained when present in my report, so that I can understand what the numbers represent in context.
+US-08 (Overall Summary): As a user, I want to read a concise overall summary of my report, so that I can quickly understand its main purpose and content.
+US-09 (Conclusions & Recommendations): As a user, I want report conclusions and follow-up recommendations presented in understandable language, so that I know what the report states about next steps.
+US-10 (Unclear Information): As a user, I want the system to clearly indicate when report text is incomplete, unreadable, or uncertain, so that I am not misled by guesswork.
+US-11 (Source Distinction): As a user, I want to clearly distinguish original report content from AI-generated explanations, so that I can verify what came directly from my document.
+US-12 (Doctor Question Preparation): As a patient or caregiver, I want help preparing relevant questions based on my report, so that I can have a more productive discussion with a healthcare professional.
+US-13 (Privacy & Limitations): As a user, I want clear information about privacy practices and AI limitations, so that I know how my data is handled and understand that the tool is not diagnostic.
+5. Functional Requirements
+Table 5 specifies the functional requirements (FR-01 through FR-17) for Health Report Interpreter. Because this specification table spans six detailed attributes, it is presented in landscape orientation for readability.
+ID
+Functional Requirement & Description
+Priority
+Related US
+Related As-Is Task / Pain Point
+Acceptance Criteria
+FR-01
+Supported File Upload: The system shall allow users to upload supported medical report files in PDF and image formats (e.g., PNG, JPG/JPEG).
+Must Have
+US-01
+Accessing and handling physical/digital reports (1.1–1.2)
+Given a valid PDF or supported image within size limits, the system accepts the upload and confirms readiness; unsupported formats trigger a clear error message listing accepted types.
+FR-02
+Text Extraction: The system shall extract readable text from uploaded medical reports using direct PDF parsing or OCR where required.
+Must Have
+US-02
+Manual reading and transcription of report text (1.2–1.4)
+Given an uploaded PDF or clear image, the system extracts text and returns it for review; if extraction yields empty or illegible output, a failure state is reported.
+FR-03
+Extracted Text Display: The system shall display extracted text for user review before interpretation.
+Must Have
+US-03
+Need to verify report content before interpreting (1.2–1.4)
+Upon completion of extraction, the UI renders the full extracted text in a readable review panel prior to invoking AI interpretation.
+FR-04
+Extracted Text Correction: The system shall allow users to correct extracted text where correction functionality is supported.
+Should Have
+US-04
+Risk of misreading or OCR errors before analysis (1.2–1.4)
+Where editing is enabled, the user can modify extracted text fields, and subsequent interpretation uses the user-confirmed text.
+FR-05
+Medical Terminology Explanation: The system shall identify and explain medical terminology in simple English.
+Must Have
+US-05
+Difficulty understanding medical terminology (2.1–2.4)
+When medical terms appear in confirmed text, the system produces plain-language definitions free of unexplained clinical jargon.
+FR-06
+Medical Abbreviation Explanation: The system shall explain medical abbreviations using understandable language.
+Must Have
+US-05
+Difficulty decoding clinical abbreviations (2.1–2.4)
+Common and report-specific abbreviations present in the source text are expanded and explained in simple English alongside their source context.
+FR-07
+Structured Report Summary: The system shall generate a structured summary of the uploaded report.
+Must Have
+US-08
+Difficulty grasping overall report purpose quickly (3.1–3.5)
+The interpretation view displays a concise, plain-language overview summarising report type and key takeaways without diagnostic claims.
+FR-08
+Findings & Observations Explanation: The system shall explain findings and observations using information available in the source report.
+Must Have
+US-06
+Difficulty interpreting findings and observations (3.1–3.5)
+Each extracted finding/observation is paired with a structured plain-language explanation grounded solely in the source text.
+FR-09
+Numerical Values & Reference Ranges: The system shall explain numerical values, units, and reference ranges when these are present and readable in the source report.
+Should Have
+US-07
+Uncertainty about numerical values and ranges (3.2–3.5)
+When values, units, and ranges exist in the report, they are displayed with contextual explanations; missing ranges are never fabricated.
+FR-10
+Conclusions & Recommendations: The system shall present conclusions and recommendations from the source report in understandable language.
+Should Have
+US-09
+Difficulty understanding doctor conclusions (4.1–4.4)
+Report conclusions and follow-up notes present in the source are restated in simple English while preserving original intent.
+FR-11
+Source vs. AI Distinction: The system shall distinguish original report content from AI-generated explanations.
+Must Have
+US-11
+Uncertainty about whether text is original or interpreted
+UI components visually separate verbatim source excerpts from AI-generated explanations using distinct labels and styling.
+FR-12
+Uncertainty & Incomplete Data Communication: The system shall communicate when extracted information is incomplete, unreadable, or uncertain.
+Must Have
+US-10
+Risk of misleading interpretation on partial/blurry scans
+Unreadable or ambiguous segments trigger explicit uncertainty notices rather than silent omission or fabricated completion.
+FR-13
+Pre-Interpretation Review Gate: The system shall allow users to review relevant report information before proceeding with interpretation.
+Must Have
+US-03
+Proceeding without verifying extracted accuracy (1.2–1.4)
+Interpretation cannot execute until the user explicitly confirms or proceeds from the extracted-text review step.
+FR-14
+Healthcare Question Preparation: The system shall help users prepare questions for discussion with a healthcare professional.
+Should Have
+US-12
+Need for additional clarification with clinician (5.1–5.5)
+The system generates relevant, non-alarmist discussion questions linked to unresolved findings or uncertainties in the report.
+FR-15
+Limitations & Non-Diagnostic Notice: The system shall display appropriate information about the system's limitations and non-diagnostic purpose.
+Must Have
+US-13
+Risk of AI over-reliance and diagnostic misinterpretation
+Non-diagnostic disclaimers and limitation notices are visible prior to upload and within the interpretation view.
+FR-16
+Privacy & Data-Handling Communication: The system shall communicate its applicable privacy and data-handling practices.
+Should Have
+US-13
+User concerns about sensitive medical data privacy
+A clear, accessible notice explains how uploaded reports are processed, stored, or discarded before the user submits a file.
+FR-17
+A2UI Structured Component Rendering: The system shall render AI-generated structured UI messages through a predefined React component catalogue using the A2UI approach.
+Must Have
+US-06, US-11
+Need for consistent, safe, structured presentation
+Backend AI outputs conform to a validated A2UI message schema; the frontend renders only predefined React catalogue components and rejects arbitrary executable code.
+Table 5: Functional requirements specification (FR-01 to FR-17).
+6. Non-Functional Requirements
+Table 6 details the non-functional requirements across seven quality categories. All performance, accessibility, and security criteria represent proposed design and verification targets to be validated during implementation and testing, rather than measured results.
+ID
+Category
+Requirement Description
+Proposed Verification Method
+NFR-01
+Usability
+The interface shall use clear, plain English and avoid unnecessary technical jargon in navigation, labels, and feedback.
+Heuristic evaluation and readability review of all UI copy
+NFR-02
+Usability
+Important report information and safety notices shall establish a clear visual hierarchy.
+Visual design review and task-walkthrough inspection
+NFR-03
+Usability
+Core user tasks (upload, review, interpret, review questions) shall require minimal unnecessary navigation.
+Click-path audit against the To-Be HTA and user flows
+NFR-04
+Usability
+Error messages s
+
+[truncated: omitted lines 440-1130 (37958 bytes, bytes 25565-63522)]
+
+ supported and valid? (YES/NO)2. Is the extracted content sufficiently readable and accurate? (YES/NO)
+User reviews a complete, structured report explanation (summary, findings, terms, ranges, limitations) or is safely routed to recovery/cancellation.
+User Flow 2:Extraction Failure and Recovery
+Detect and recover from file-validation or text-extraction problems without silently using unreliable data.
+1. What type of problem occurred? (4 branches)2. Does the user want to retry? (YES/NO)3. Is incomplete content sufficient to proceed? (YES/NO)
+Successful recovery with a clearer file or confirmed partial text, or clean cancellation back to the application state.
+User Flow 3:Explore Explanation and Prepare Questions
+Explore detailed explanation sections, compare with the original report, and prepare questions for a clinician.
+1. Does the user understand the selected section? (YES/NO)
+User gains clarity on report sections and leaves with a reviewed set of questions for a healthcare professional.
+Section 6 — Design Implications
+In the subsequent Human-Computer Interaction design phase, these three user flow diagrams will be formally translated into State Transition Networks (STNs) to specify the exact dialogue states, valid user triggers, and system responses of the React + FastAPI interface:
+Processes to Dialogue States: Each major system and AI processing stage (such as Idle/Ready, File Validating, Extracting Text, Reviewing Extracted Text, Interpreting via AI, and Viewing A2UI Explanation) maps directly to a distinct interface state in the STN.
+User Actions to Transition Triggers: User actions (selecting a file, submitting, editing extracted text, confirming readiness, selecting an A2UI section, or cancelling) become labeled transition arcs driving state changes.
+Decision Diamonds to Guard Conditions: Boolean and multi-way decision points—such as file validity, extraction readability, retry intent, and partial-content sufficiency—translate into formal guard conditions that enforce safe, deterministic routing and prevent invalid state transitions.
+Recovery & Cancellation Paths to Fault-Tolerant Loops: The explicit error, retry, and cancellation arcs in User Flow 2 ensure the STN models recoverable error states and clean return-to-idle transitions without dead ends or silent data corruption.
+
+DOCUMENT /tmp/attachments/5b4a540b_09_STNs.docx
+FINAL-YEAR PROJECT  |  HUMAN-COMPUTER INTERACTION
+STATE TRANSITION NETWORKS (STNs) —HEALTH REPORT INTERPRETER
+Formal Dialogue & Interaction State Modeling for Primary Report Understanding, Extraction Failure Recovery, and Explanation Exploration
+Project Attribute
+Details
+Degree Program
+BS Software Engineering
+Course / Domain
+Human-Computer Interaction (HCI) — Interaction Modeling
+System Scope
+Non-Diagnostic Health Report Interpreter (A2UI React Catalogue)
+Student Name
+Iraj Fatima
+Registration / Roll No.
+BSEF23M502
+1. Introduction to State Transition Networks
+A State Transition Network (STN) is a formal Human-Computer Interaction (HCI) dialogue modeling technique used to specify the observable states of an interactive system and the event-driven transitions that move the interface from one state to another. Unlike user flow diagrams—which emphasize user goals, screen sequences, and high-level navigation—or wireframes—which depict visual layout—an STN defines the exact control logic, preconditions (guards), system actions, error states, and recovery paths governing user-system interaction.
+In the Health Report Interpreter project, STNs provide a rigorous bridge between the To-Be Task Analysis, User Flow Diagrams, and front-end implementation. Because the system processes potentially noisy medical documents and renders structured, non-diagnostic explanations through a predefined React component catalogue (A2UI), explicit state modeling ensures that every validation failure, extraction error, retry loop, and explanation exploration path is deterministic, recoverable, and free of dead ends.
+2. STN Notation and Conventions
+All three State Transition Networks in this document follow a unified, print-readable visual and textual notation so that states, guards, and system responses remain unambiguous across design and implementation:
+Initial State: Represented by dark navy-filled rounded rectangles with white bold text and an [Initial] tag.
+Normal States: Represented by light ice-blue rounded rectangles with muted teal/blue borders.
+Error States: Represented by soft blush-filled rounded rectangles with dashed crimson borders and an [Error] tag.
+Final States: Represented by double-bordered muted teal rounded rectangles with white bold text and a [Final] tag.
+Transition Syntax: Directed arrows denote state transitions and are labeled using the standard syntax: Event [Guard Condition] / System Action. For example: File Submitted [File Format Supported] / Start Document Processing. Dashed crimson arrows highlight error, retry, and cancellation transitions.
+S0 [Initial]Initial StateSnNormal StateSE [Error]Error StateSf [Final]Final StateEvent [Guard Condition] / System ActionError / Recovery TransitionS0 [Initial]Initial StateSnNormal StateSE [Error]Error StateSf [Final]Final StateEvent [Guard Condition] / System ActionError / Recovery Transition
+S0 [Initial]
+Initial State
+Sn
+Normal State
+SE [Error]
+Error State
+Sf [Final]
+Final State
+Event [Guard Condition] / System Action
+Error / Recovery Transition
+S0 [Initial]
+Initial State
+Sn
+Normal State
+SE [Error]
+Error State
+Sf [Final]
+Final State
+Event [Guard Condition] / System Action
+Error / Recovery Transition
+Figure 1: State Transition Network (STN) Visual Notation Legend.
+3. STN 1 — Primary Report Understanding
+STN 1 models the end-to-end primary interaction lifecycle from opening the Health Report Interpreter through file upload, validation, text extraction, user review and confirmation, AI interpretation, A2UI structured explanation rendering, section-level exploration, and session completion. In state S8 (Structured Explanation Display), structured AI-generated UI messages are rendered through a predefined React component catalogue using A2UI rather than treated as an independent screen.
+S0 [Initial]Application EntryS1Upload ScreenS2File ValidationOpen App / InitSubmit [Selected]SE1 [Error]File Validation ErrorS3Document ProcessingPassed [Supported]Failed [Unsupported]Retry / ReturnSE2 [Error]Extraction ErrorS4Text ExtractionProcessed [Readable]UnreadableFailedUpload New / ResetS5Extracted Content ReviewS6Content ConfirmationS7AI InterpretationExtracted [Text OK]Edit Text [Supported]Confirm [Verified]Start AIS8Structured Explanation (A2UI)S9Detailed Section ExplorationS10 [Final]Session CompletionReady [Non-Diag.] / Render A2UISelect SectionBack to OverviewCompleteComplete Session / Close Active SessionCancel from Error / EndS0 [Initial]Application EntryS1Upload ScreenS2File ValidationOpen App / InitSubmit [Selected]SE1 [Error]File Validation ErrorS3Document ProcessingPassed [Supported]Failed [Unsupported]Retry / ReturnSE2 [Error]Extraction ErrorS4Text ExtractionProcessed [Readable]UnreadableFailedUpload New / ResetS5Extracted Content ReviewS6Content ConfirmationS7AI InterpretationExtracted [Text OK]Edit Text [Supported]Confirm [Verified]Start AIS8Structured Explanation (A2UI)S9Detailed Section ExplorationS10 [Final]Session CompletionReady [Non-Diag.] / Render A2UISelect SectionBack to OverviewCompleteComplete Session / Close Active SessionCancel from Error / End
+S0 [Initial]
+Application Entry
+S1
+Upload Screen
+S2
+File Validation
+Open App / Init
+Submit [Selected]
+SE1 [Error]
+File Validation Error
+S3
+Document Processing
+Passed [Supported]
+Failed [Unsupported]
+Retry / Return
+SE2 [Error]
+Extraction Error
+S4
+Text Extraction
+Processed [Readable]
+Unreadable
+Failed
+Upload New / Reset
+S5
+Extracted Content Review
+S6
+Content Confirmation
+S7
+AI Interpretation
+Extracted [Text OK]
+Edit Text [Supported]
+Confirm [Verified]
+Start AI
+S8
+Structured Explanation (A2UI)
+S9
+Detailed Section Exploration
+S10 [Final]
+Session Completion
+Ready [Non-Diag.] / Render A2UI
+Select Section
+Back to Overview
+Complete
+Complete Session / Close Active Session
+Cancel from Error / End
+S0 [Initial]
+Application Entry
+S1
+Upload Screen
+S2
+File Validation
+Open App / Init
+Submit [Selected]
+SE1 [Error]
+File Validation Error
+S3
+Document Processing
+Passed [Supported]
+Failed [Unsupported]
+Retry / Return
+SE2 [Error]
+Extraction Error
+S4
+Text Extraction
+Processed [Readable]
+Unreadable
+Failed
+Upload New / Reset
+S5
+Extracted Content Review
+S6
+Content Confirmation
+S7
+AI Interpretation
+Extracted [Text OK]
+Edit Text [Supported]
+Confirm [Verified]
+Start AI
+S8
+Structured Explanation (A2UI)
+S9
+Detailed Section Exploration
+S10 [Final]
+Session Completion
+Ready [Non-Diag.] / Render A2UI
+Select Section
+Back to Overview
+Complete
+Complete Session / Close Active Session
+Cancel from Error / End
+Figure 2: STN 1 — Primary Report Understanding (S0–S10, SE1, SE2).
+3.1 STN 1 State Definitions
+State ID
+State Name
+Description
+S0
+Application Entry
+Initial state when the user launches the Health Report Interpreter.
+S1
+Upload Screen
+Active upload interface awaiting document selection and submission.
+S2
+File Validation
+System checks file format, integrity, and size constraints.
+S3
+Document Processing
+System prepares and normalizes the validated document for text extraction.
+S4
+Text Extraction
+System extracts machine-readable text from the processed document.
+S5
+Extracted Content Review
+User inspects extracted text and makes corrections where supported.
+S6
+Content Confirmation
+User locks verified extracted text as ready for non-diagnostic interpretation.
+S7
+AI Interpretation Processing
+System generates structured, non-diagnostic explanation messages.
+S8
+Structured Explanation Display
+Renders structured AI-generated UI messages via the predefined A2UI React component catalogue.
+S9
+Detailed Section Exploration
+User inspects individual report sections and plain-language breakdowns.
+S10
+Session Completion
+Final state reached when the user finishes reviewing or cancels after an error.
+SE1
+File Validation Error
+Error state triggered when the submitted file fails format or validity checks.
+SE2
+Extraction Error
+Error state triggered when the document is unreadable or yields no usable text.
+3.2 STN 1 Transition Table
+From State
+Event / Condition
+System Action
+To State
+S0
+Open Application [App Ready]
+Initialize upload interface
+S1
+S1
+File Submitted [File Selected]
+Validate file format and size
+S2
+S2
+Validation Passed [Format Supported]
+Start document processing
+S3
+S2
+Validation Failed [Unsupported Format]
+Display file validation error
+SE1
+SE1
+Retry Selection [User Retries]
+Return to upload screen
+S1
+SE1
+Cancel Session [User Aborts]
+Terminate active session
+S10
+S3
+Processing Complete [Document Readable]
+Initiate text extraction
+S4
+S3
+Processing Failed [Corrupted / Unreadable]
+Display extraction error
+SE2
+S4
+Extraction Complete [Text Extracted]
+Present extracted content for review
+S5
+S4
+Extraction Failed [No Readable Text]
+Display extraction error
+SE2
+SE2
+Upload Different File [User Retries]
+Return to upload screen
+S1
+SE2
+Cancel Session [User Aborts]
+Terminate active session
+S10
+S5
+Edit Extracted Text [Corrections Needed]
+Update extracted content in place
+S5
+S5
+Confirm Content [Text Verified]
+Lock confirmed report content
+S6
+S6
+Start Interpretation [Content Confirmed]
+Invoke AI interpretation pipeline
+S7
+S7
+Interpretation Ready [Non-Diagnostic Output]
+Render A2UI React component catalogue
+S8
+S8
+Select Report Section [Section Available]
+Display detailed section breakdown
+S9
+S9
+Select Another Section [Section Available]
+Switch active section view
+S9
+S9
+Return to Overview [User Navigates Back]
+Show structured explanation overview
+S8
+S8 / S9
+Complete Session [User Finishes]
+Close active interpretation session
+S10
+4. STN 2 — Extraction Failure and Recovery
+STN 2 isolates the exception-handling and recovery dialogue when file validation or text extraction encounters unsupported formats, unreadable documents, complete extraction failures, or partial/incomplete content. Every error and incomplete-review state provides explicit recovery (retry with a clearer or different file, or confirming available content as sufficient) as well as a clean cancellation path to S10, ensuring zero dead ends.
+S0 [Initial]Upload ScreenS1File ValidationS2Document ProcessingS3Extraction AttemptSubmitValidReadableS6Retry UploadS4 [Error]Extraction ErrorS5 [Error]Incomplete Content ReviewUnsupported FormatResubmit FileUnreadable DocExtraction FailedIncompleteRetryReject Partial [Retry Different File]S7Successful ExtractionS8Content ReviewS9 [Final]Interpretation HandoffExtraction Succeeded [Retry / Full Content]Prepare ReviewConfirm ContentConfirm SufficientS10 [Final]CancellationCancel [Abort Retry]Cancel [Abandon]Cancel [Insufficient]User CancelsS0 [Initial]Upload ScreenS1File ValidationS2Document ProcessingS3Extraction AttemptSubmitValidReadableS6Retry UploadS4 [Error]Extraction ErrorS5 [Error]Incomplete Content ReviewUnsupported FormatResubmit FileUnreadable DocExtraction FailedIncompleteRetryReject Partial [Retry Different File]S7Successful ExtractionS8Content ReviewS9 [Final]Interpretation HandoffExtraction Succeeded [Retry / Full Content]Prepare ReviewConfirm ContentConfirm SufficientS10 [Final]CancellationCancel [Abort Retry]Cancel [Abandon]Cancel [Insufficient]User Cancels
+S0 [Initial]
+Upload Screen
+S1
+File Validation
+S2
+Document Processing
+S3
+Extraction Attempt
+Submit
+Valid
+Readable
+S6
+Retry Upload
+S4 [Error]
+Extraction Error
+S5 [Error]
+Incomplete Content Review
+Unsupported Format
+Resubmit File
+Unreadable Doc
+Extraction Failed
+Incomplete
+Retry
+Reject Partial [Retry Different File]
+S7
+Successful Extraction
+S8
+Content Review
+S9 [Final]
+Interpretation Handoff
+Extraction Succeeded [Retry / Full Content]
+Prepare Review
+Confirm Content
+Confirm Sufficient
+S10 [Final]
+Cancellation
+Cancel [Abort Retry]
+Cancel [Abandon]
+Cancel [Insufficient]
+User Cancels
+S0 [Initial]
+Upload Screen
+S1
+File Validation
+S2
+Document Processing
+S3
+Extraction Attempt
+Submit
+Valid
+Readable
+S6
+Retry Upload
+S4 [Error]
+Extraction Error
+S5 [Error]
+Incomplete Content Review
+Unsupported Format
+Resubmit File
+Unreadable Doc
+Extraction Failed
+Incomplete
+Retry
+Reject Partial [Retry Different File]
+S7
+Successful Extraction
+S8
+Content Review
+S9 [Final]
+Interpretation Handoff
+Extraction Succeeded [Retry / Full Content]
+Prepare Review
+Confirm Content
+Confirm Sufficient
+S10 [Final]
+Cancellation
+Cancel [Abort Retry]
+Cancel [Abandon]
+Cancel [Insufficient]
+User Cancels
+Figure 3: STN 2 — Extraction Failure and Recovery (S0–S10, zero dead ends).
+4.1 STN 2 State Definitions
+State ID
+State Name
+Description
+S0
+Upload Screen
+Initial state where the user selects and submits a health report file.
+S1
+File Validation
+System verifies that the submitted file meets supported format rules.
+S2
+Document Processing
+System decodes and prepares the file for text extraction.
+S3
+Extraction Attempt
+System executes text extraction and evaluates completeness.
+S4
+Extraction Error
+Error state reached when a document is unreadable or yields no text.
+S5
+Incomplete Content Review
+Recovery review state when only partial text is extracted.
+S6
+Retry Upload
+Guided re-upload state prompting a clearer or different file.
+S7
+Successful Extraction
+Transient confirmation state indicating full or recovered extraction.
+S8
+Content Review
+User inspects recovered or sufficient partial text prior to handoff.
+S9
+Interpretation Handoff
+Final success state passing verified content to AI interpretation.
+S10
+Cancellation
+Final exit state when the user aborts recovery or cancels the upload.
+4.2 STN 2 Transition Table
+From State
+Event / Condition
+System Action
+To State
+S0
+File Submitted [File Selected]
+Validate file format
+S1
+S1
+Validation Passed [Format Supported]
+Start document processing
+S2
+S1
+Validation Failed [Unsupported Format]
+Prompt user for retry upload
+S6
+S2
+Processing Complete [Document Readable]
+Attempt text extraction
+S3
+S2
+Processing Failed [Unreadable Document]
+Display extraction error
+S4
+S3
+Extraction Failed [No Text Extracted]
+Display extraction error
+S4
+S3
+Extraction Partial [Content Incomplete]
+Present incomplete content for review
+S5
+S3
+Extraction Succeeded [Full Content / Retry OK]
+Confirm successful extraction
+S7
+S4
+Select Retry [Clearer or Different File]
+Open retry upload prompt
+S6
+S4
+User Cancels [Abandon Recovery]
+Terminate recovery flow
+S10
+S5
+Confirm Available Content [Content Sufficient]
+Proceed to standard content review
+S8
+S5
+Reject Partial Content [Retry Requested]
+Open retry upload prompt
+S6
+S5
+User Cancels [Content Insufficient]
+Terminate recovery flow
+S10
+S6
+File Resubmitted [New File Selected]
+Re-validate submitted file
+S1
+S6
+User Cancels [Abort Retry]
+Terminate recovery flow
+S10
+S7
+Extraction Confirmed [Text Ready]
+Display content review screen
+S8
+S8
+Confirm Content [Ready for Explanation]
+Handoff content to AI interpretation
+S9
+S8
+User Cancels [Discard Content]
+Terminate recovery flow
+S10
+5. STN 3 — Explore Explanation and Prepare Questions
+STN 3 models post-interpretation sensemaking, where the user explores the A2UI-rendered structured explanation (S0), reviews the summary and individual sections, compares explanations against the original report text, assesses their own understanding, reviews clarifications, and prepares non-diagnostic questions for a healthcare professional.
+S0 [Initial]Explanation Display (A2UI)S1Summary ReviewS2Section SelectionS3Detailed ExplanationViewBrowseSelectAnother SectionReturn to SummaryS4Original Report ComparisonS5Understanding AssessmentCompare SourceAssess UnderstandingCheck UnderstandingS6Clarification ReviewS7Unresolved QuestionsS8Suggested Questions DisplayNeed ClarificationRe-assessStill UnresolvedGaps FoundGenerate QuestionsS9Question ReviewS10 [Final]Session CompletionReview ListFinalize Questions / CompleteSufficient [No Questions]S0 [Initial]Explanation Display (A2UI)S1Summary ReviewS2Section SelectionS3Detailed ExplanationViewBrowseSelectAnother SectionReturn to SummaryS4Original Report ComparisonS5Understanding AssessmentCompare SourceAssess UnderstandingCheck UnderstandingS6Clarification ReviewS7Unresolved QuestionsS8Suggested Questions DisplayNeed ClarificationRe-assessStill UnresolvedGaps FoundGenerate QuestionsS9Question ReviewS10 [Final]Session CompletionReview ListFinalize Questions / CompleteSufficient [No Questions]
+S0 [Initial]
+Explanation Display (A2UI)
+S1
+Summary Review
+S2
+Section Selection
+S3
+Detailed Explanation
+View
+Browse
+Select
+Another Section
+Return to Summary
+S4
+Original Report Comparison
+S5
+Understanding Assessment
+Compare Source
+Assess Understanding
+Check Understanding
+S6
+Clarification Review
+S7
+Unresolved Questions
+S8
+Suggested Questions Display
+Need Clarification
+Re-assess
+Still Unresolved
+Gaps Found
+Generate Questions
+S9
+Question Review
+S10 [Final]
+Session Completion
+Review List
+Finalize Questions / Complete
+Sufficient [No Questions]
+S0 [Initial]
+Explanation Display (A2UI)
+S1
+Summary Review
+S2
+Section Selection
+S3
+Detailed Explanation
+View
+Browse
+Select
+Another Section
+Return to Summary
+S4
+Original Report Comparison
+S5
+Understanding Assessment
+Compare Source
+Assess Understanding
+Check Understanding
+S6
+Clarification Review
+S7
+Unresolved Questions
+S8
+Suggested Questions Display
+Need Clarification
+Re-assess
+Still Unresolved
+Gaps Found
+Generate Questions
+S9
+Question Review
+S10 [Final]
+Session Completion
+Review List
+Finalize Questions / Complete
+Sufficient [No Questions]
+Figure 4: STN 3 — Explore Explanation and Prepare Questions (S0–S10).
+5.1 STN 3 State Definitions
+State ID
+State Name
+Description
+S0
+Explanation Display
+Initial state rendering structured AI-generated UI messages via the A2UI React component catalogue.
+S1
+Summary Review
+User reviews the high-level plain-language summary of the report.
+S2
+Section Selection
+User browses available report sections to inspect in detail.
+S3
+Detailed Explanation
+Displays plain-language breakdown for the selected report section.
+S4
+Original Report Comparison
+Displays the detailed explanation alongside the original report excerpt.
+S5
+Understanding Assessment
+Prompts the user to evaluate whether the explanation is clear or gaps remain.
+S6
+Clarification Review
+Presents available non-diagnostic clarifications for flagged terms or values.
+S7
+Unresolved Questions
+Collects topics that remain unclear and require clinical consultation.
+S8
+Suggested Questions Display
+Displays tailored, non-diagnostic questions to ask a healthcare professional.
+S9
+Question Review
+User reviews and organizes the final list of clinician questions.
+S10
+Session Completion
+Final state reached when understanding is sufficient or questions are finalized.
+5.2 STN 3 Transition Table
+From State
+Event / Condition
+System Action
+To State
+S0
+View Summary [Explanation Loaded]
+Display high-level report summary
+S1
+S1
+Browse Sections [Sections Available]
+Present selectable section list
+S2
+S2
+Section Selected [Valid Section]
+Display detailed section explanation
+S3
+S3
+Select Another Section [Section Available]
+Return to section selection
+S2
+S3
+Return to Summary [User Navigates Back]
+Display summary review
+S1
+S3
+Compare with Source [Original Text Available]
+Display side-by-side comparison
+S4
+S4
+Assess Understanding [Comparison Reviewed]
+Prompt understanding assessment
+S5
+S1
+Assess Understanding [Summary Reviewed]
+Prompt understanding assessment
+S5
+S5
+Need Clarification [Questions Remain]
+Present available clarification
+S6
+S6
+Clarification Reviewed [User Re-checks]
+Re-assess understanding
+S5
+S6
+Questions Still Unresolved [Clarification Insufficient]
+Log unresolved questions
+S7
+S5
+Identify Unresolved Questions [Gaps Found]
+Collect unresolved topics
+S7
+S7
+Generate Clinician Questions [Topics Present]
+Display suggested questions
+S8
+S8
+Review Questions [Questions Displayed]
+Present question review list
+S9
+S9
+Finalize Questions [Review Complete]
+Complete session
+S10
+S5
+Understanding Sufficient [No Questions]
+Complete session
+S10
+6. State and Transition Descriptions
+6.1 STN 1 — Primary Report Understanding
+The primary flow separates client-side validation (S2) from back-end document normalization (S3) and text extraction (S4) so that format rejections (SE1) and OCR/parsing failures (SE2) trigger distinct, actionable error messages. Requiring explicit user verification in S5–S6 before invoking AI interpretation (S7) prevents hallucinated or misread lab values from reaching the A2UI explanation display (S8). Exploration loops between S8 and S9 allow non-linear inspection of report sections before reaching S10.
+6.2 STN 2 — Extraction Failure and Recovery
+STN 2 guarantees fault tolerance by decomposing extraction failures into total failures (S4) and partial extractions (S5). When partial text is recoverable, the user retains agency to either accept the available content (S5 -> S8 -> S9) or reject it and upload a clearer scan (S5 -> S6 -> S1). Every non-final state in the recovery path—S4, S5, S6, and S8—exposes an explicit cancellation transition to S10 so users are never trapped in a forced retry loop.
+6.3 STN 3 — Explore Explanation and Prepare Questions
+STN 3 transitions from passive reading (S0–S4) to active comprehension checking (S5–S6) and clinical preparation (S7–S9). Crucially, the system never attempts to answer unresolved medical questions diagnostically; instead, when clarification (S6) is insufficient, it channels unresolved topics into S7 and S8 to generate structured, non-diagnostic questions for a qualified healthcare professional.
+7. Mapping Between User Flows and STNs
+Each STN corresponds directly to one of the three core User Flows and aligns with the To-Be Task Analysis without introducing out-of-scope features:
+User Flow / Task Scope
+Corresponding STN
+Covered Interaction Paths
+User Flow 1: Primary Report Understanding
+STN 1 (S0–S10, SE1, SE2)
+Upload, validate, extract, review/confirm text, AI interpretation, A2UI display, section exploration, completion.
+User Flow 2: Extraction Failure & Recovery
+STN 2 (S0–S10)
+Unsupported format, unreadable document, partial extraction, retry upload, sufficiency confirmation, cancellation.
+User Flow 3: Explore Explanation & Questions
+STN 3 (S0–S10)
+Summary review, section exploration, source comparison, understanding check, clarification, clinician question prep.
+8. Design Implications for Implementation
+A2UI Component Catalogue Integration: In STN 1 (S8) and STN 3 (S0), AI-generated UI messages render via a predefined A2UI React component catalogue bound to those states.
+Mandatory Verification Gates: Guards in S5–S6 (STN 1) and S5–S8 (STN 2) enforce user verification of extracted text before AI interpretation begins.
+Zero Dead-End Error Handling: Every error state (SE1, SE2 in STN 1; S4, S5 in STN 2) provides both a retry action and a cancellation exit.
+Non-Diagnostic Guardrails: STN 3 routes unresolved gaps (S7) to clinician question preparation (S8–S9) rather than diagnostic advice.
+9. Conclusion
+The three State Transition Networks defined in this document formalize the complete interactive behaviour of the Health Report Interpreter across primary report understanding, extraction failure recovery, and explanation exploration. By enforcing explicit guard conditions, non-diagnostic boundaries, A2UI React component rendering within existing display states, and zero-dead-end recovery paths, the STN specification provides a verified blueprint for front-end state management and usability evaluation.
+/usr/bin/pdftoppm
+
+--- stderr ---
+
+
+Use `read` on the stdout/stderr paths above for the full output.
