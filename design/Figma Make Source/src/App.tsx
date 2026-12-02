@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ReportReview, { confirmedText, findUncertainties, type ReviewState } from "./ReportReview";
 import "./index.css";
 type Screen =
   | "upload"
@@ -48,12 +49,12 @@ const initial = `LABORATORY REPORT — COMPLETE BLOOD COUNT (CBC)\nFictional sam
 const sections = ["Hemoglobin & red cells", "White blood cells", "Platelets", "Report comments"];
 type Message = {
   type:
-    | "SummaryCard"
-    | "FindingCard"
-    | "TerminologyCard"
-    | "NumericalValueCard"
-    | "InformationCard"
-    | "UncertaintyNotice";
+  | "SummaryCard"
+  | "FindingCard"
+  | "TerminologyCard"
+  | "NumericalValueCard"
+  | "InformationCard"
+  | "UncertaintyNotice";
   title: string;
   text: string;
   source?: string;
@@ -183,6 +184,10 @@ function Button({
   );
 }
 export default function App() {
+  const [reviewState, setReviewState] = useState<ReviewState>({ source: initial, changes: {} });
+  const pendingAreas = findUncertainties(reviewState.source).filter(
+    (area) => !reviewState.changes[area.start],
+  ).length;
   const [screen, setScreen] = useState<Screen>("upload"),
     [filename, setFilename] = useState("CBC_Blood_Test_Report_Nov2026.pdf"),
     [text, setText] = useState(initial),
@@ -250,6 +255,7 @@ export default function App() {
     setFail(failure);
     setConfirmed(false);
     setText(initial);
+    setReviewState({ source: initial, changes: {} });
     setCancelled(false);
     go("processing");
   }
@@ -269,6 +275,7 @@ export default function App() {
   }
   function reset() {
     setText(initial);
+    setReviewState({ source: initial, changes: {} });
     setConfirmed(false);
     setCancelled(false);
     setQuestions((q) => q.slice(0, 4).map((v, i) => ({ ...v, selected: i < 2 })));
@@ -277,7 +284,7 @@ export default function App() {
   const lines = text.split("\n");
   const getLine = (key: string) =>
     lines.find((l) => l.startsWith(key)) || `${key}: Not available in confirmed text`;
-  const uncertainty = text.includes("?");
+  const uncertainty = findUncertainties(text).length > 0;
   const summary: Message = {
     type: "SummaryCard",
     title: "Your report, in simple English",
@@ -528,7 +535,7 @@ export default function App() {
                 className="text-button"
                 onClick={() => {
                   setCancelled(true);
-                  go("complete");
+                  go("upload");
                 }}
               >
                 Cancel processing
@@ -560,22 +567,15 @@ export default function App() {
                   <strong>{filename}</strong>
                   <span>Sample text</span>
                 </div>
-                <label className="editor-label" htmlFor="report-text">
-                  EXTRACTED REPORT TEXT <span>Editable</span>
-                </label>
-                <textarea
-                  id="report-text"
-                  value={text}
-                  onChange={(e) => {
-                    setText(e.target.value);
+                <ReportReview
+                  state={reviewState}
+                  original={initial}
+                  onChange={(next) => {
+                    setReviewState(next);
+                    setText(confirmedText(next));
                     setConfirmed(false);
                   }}
-                  spellCheck={false}
                 />
-                <div className="editor-tip">
-                  <Icon name="info" size={16} /> Click inside the text to correct any misread words
-                  or numbers.
-                </div>
               </div>
               <aside className="stack">
                 <A2UI messages={[uncertaintyMessage]} />
@@ -599,6 +599,18 @@ export default function App() {
                   <small className="muted">
                     This prototype uses a fictional CBC report, regardless of the file selected.
                   </small>
+                  {pendingAreas > 0 && (
+                    <p className="review-gate-note">
+                      Review each highlighted area using “Save correction” or “Keep original” before
+                      continuing.
+                    </p>
+                  )}
+                  {text !== initial && (
+                    <p className="review-gate-note">
+                      Your edits are user-provided, not clinically verified. The prototype will not
+                      generate new medical interpretations for edited text.
+                    </p>
+                  )}
                 </div>
               </aside>
             </div>
@@ -607,12 +619,15 @@ export default function App() {
                 secondary
                 onClick={() => {
                   setCancelled(true);
-                  go("complete");
+                  go("upload");
                 }}
               >
                 Cancel session
               </Button>
-              <Button disabled={!confirmed || !text.trim()} onClick={() => go("dashboard")}>
+              <Button
+                disabled={!confirmed || !text.trim() || pendingAreas > 0}
+                onClick={() => go("dashboard")}
+              >
                 Confirm and continue <Icon name="arrow" size={17} />
               </Button>
             </div>
@@ -661,7 +676,7 @@ export default function App() {
                 className="text-button"
                 onClick={() => {
                   setCancelled(true);
-                  go("complete");
+                  go("upload");
                 }}
               >
                 Cancel session
