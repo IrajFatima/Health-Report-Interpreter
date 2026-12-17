@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,10 +11,13 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 20
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    ai_provider: str = "gemini"
-    ai_api_key: str = ""
-    ai_model: str = "gemini-flash-latest"
-    ai_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    ai_provider: str = "groq"
+    ai_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("GROQ_API_KEY", "AI_API_KEY"),
+    )
+    ai_model: str = "openai/gpt-oss-20b"
+    ai_base_url: str = "https://api.groq.com/openai/v1"
     ai_timeout_seconds: float = 30.0
 
     ocr_enabled: bool = True
@@ -25,6 +29,7 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
+        populate_by_name=True,
     )
 
     @property

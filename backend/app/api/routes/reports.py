@@ -74,18 +74,11 @@ async def interpret_report(
             settings=settings,
         )
     except AIProviderError as exc:
-        guidance = (
-            [
-                "Gemini returned a temporary availability error. Wait briefly and retry.",
-                "If the issue persists, check Google's Gemini API status and model availability.",
-            ]
-            if exc.error_code == "AI_SERVICE_UNAVAILABLE"
-            else [
-                "Check your AI provider credentials, model name, and network connection.",
-                "If rate-limited or timed out, wait briefly and try again.",
-                "Or set AI_PROVIDER=mock to test with the local simulated provider.",
-            ]
-        )
+        guidance = [
+            "Check your configured AI provider credentials, model name, and network connection.",
+            "If rate-limited or temporarily unavailable, wait briefly and try again.",
+            "Or set AI_PROVIDER=mock to test with the local simulated provider.",
+        ]
         raise HTTPException(
             status_code=exc.status_code,
             detail={

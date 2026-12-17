@@ -1,4 +1,4 @@
-for fogma make :
+for figma make :
 # BUILD COMPLETE HIGH-FIDELITY CLICKABLE PROTOTYPE — HEALTH REPORT INTERPRETER
 
 Act as a senior UI/UX designer and frontend prototyping engineer.

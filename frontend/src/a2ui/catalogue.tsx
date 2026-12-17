@@ -61,7 +61,7 @@ export function SummaryCard({ message, aiLabel = "AI EXPLANATION" }: A2UICompone
   );
 }
 
-export function FindingCard({ message, onOpenSection }: A2UIComponentProps) {
+export function FindingCard({ message }: A2UIComponentProps) {
   const iconName = message.tone === "caution" ? "alert" : "info";
   return (
     <article className="finding-wrapper">
@@ -88,15 +88,6 @@ export function FindingCard({ message, onOpenSection }: A2UIComponentProps) {
           <p>{message.text}</p>
         </div>
       </div>
-      {message.sectionId && onOpenSection && (
-        <button
-          type="button"
-          className="text-button finding-link"
-          onClick={() => onOpenSection(message.sectionId!)}
-        >
-          Understand this finding <Icon name="arrow" size={15} />
-        </button>
-      )}
     </article>
   );
 }
@@ -123,6 +114,8 @@ export function NumericalValueCard({ message }: A2UIComponentProps) {
 
   const statusIcon =
     message.tone === "caution" ? "alert" : message.tone === "highlight" ? "check" : "info";
+  const explanation = message.text.trim();
+  const status = message.status || (explanation.length < 80 ? explanation : "Reported");
 
   return (
     <div className="value-row" role="row">
@@ -132,8 +125,13 @@ export function NumericalValueCard({ message }: A2UIComponentProps) {
       </span>
       <span role="cell" className={`value-status ${message.tone || "neutral"}`}>
         <Icon name={statusIcon} size={12} />
-        <span>{message.status || message.text}</span>
+        <span>{status}</span>
       </span>
+      {explanation && explanation !== status && (
+        <span role="cell" className="value-explanation">
+          {explanation}
+        </span>
+      )}
     </div>
   );
 }

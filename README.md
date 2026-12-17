@@ -83,3 +83,7 @@ The application must implement genuine A2UI functionality and follow WCAG:
 - [ ] Backend implementation
 - [ ] A2UI integration
 - [ ] End-to-end testing
+
+## Groq API setup
+
+The backend uses Groq by default. Copy `backend/.env.example` to `backend/.env`, add a key from [Groq Console](https://console.groq.com/keys) to `GROQ_API_KEY`, and start the app. The default model is `openai/gpt-oss-20b`; `AI_MODEL` can be changed to another model available to your Groq account.

@@ -114,6 +114,13 @@ function Button({
 }
 
 export default function App() {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      return window.localStorage.getItem("health-report-theme") !== "light";
+    } catch {
+      return true;
+    }
+  });
   const [screen, setScreen] = useState<Screen>("upload");
   const [filename, setFilename] = useState("");
   const [fileMeta, setFileMeta] = useState<{ type: string; pages: number; size: number }>({
@@ -149,6 +156,15 @@ export default function App() {
     "Make sure the file is not password-protected or empty.",
     "Supported upload format for direct text extraction: PDF (up to 20 MB).",
   ]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDarkMode ? "dark" : "light";
+    try {
+      window.localStorage.setItem("health-report-theme", isDarkMode ? "dark" : "light");
+    } catch {
+      // The selected theme still applies for this session when storage is unavailable.
+    }
+  }, [isDarkMode]);
 
   const [interpretation, setInterpretation] = useState<A2UIInterpretationResponse | null>(null);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -520,7 +536,7 @@ export default function App() {
   const aiLabel = interpretation?.isMock ? "SIMULATED AI (MOCK)" : "AI EXPLANATION";
 
   return (
-    <div className="app">
+    <div className={`app ${isDarkMode ? "theme-dark" : "theme-light"}`}>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -541,6 +557,16 @@ export default function App() {
             </span>
           </button>
           <div className="header-right">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setIsDarkMode((dark) => !dark)}
+              aria-label={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
+              aria-pressed={!isDarkMode}
+            >
+              <span aria-hidden="true">{isDarkMode ? "☀" : "☾"}</span>
+              {isDarkMode ? "Light mode" : "Dark mode"}
+            </button>
             <span className="pill">
               <span className="dot" aria-hidden="true" /> Informational support only
             </span>
@@ -738,8 +764,8 @@ export default function App() {
                     <h3>Temporary session privacy</h3>
                     <p>
                       Uploads are processed temporarily and are not saved to report history. Only
-                      the text you confirm is sent to the configured AI provider (Gemini when
-                      enabled) for an explanation; the original PDF is not sent to Gemini.
+                      the text you confirm is sent to the configured AI provider (Groq by
+                      default) for an explanation; the original PDF is not sent to the provider.
                     </p>
                     <span>
                       <Icon name="lock" size={13} /> No account required. You stay in control.
@@ -1097,11 +1123,6 @@ export default function App() {
                     <A2UIRenderer
                       messages={interpretation.dashboardLayout.primary}
                       aiLabel={aiLabel}
-                      onOpenSection={(targetId) => {
-                        const idx = sections.findIndex((s) => s.id === targetId);
-                        setSectionIndex(idx >= 0 ? idx : 0);
-                        go("detail");
-                      }}
                     />
                   </div>
 
@@ -1110,22 +1131,6 @@ export default function App() {
                       messages={interpretation.dashboardLayout.secondary}
                       aiLabel={aiLabel}
                     />
-                    {sections.length > 0 && (
-                      <div className="card">
-                        <div className="card-title">
-                          <Icon name="file" />
-                          <h2>Explore by section</h2>
-                        </div>
-                        <p className="muted">
-                          Compare each section directly against your confirmed report text.
-                        </p>
-                        <div style={{ marginTop: 12 }}>
-                          <Button secondary onClick={() => go("detail")}>
-                            Open detailed section view <Icon name="arrow" size={15} />
-                          </Button>
-                        </div>
-                      </div>
-                    )}
                     <div className="question-cta">
                       <Icon name="chat" size={25} />
                       <h2>Still have questions?</h2>
@@ -1207,7 +1212,6 @@ export default function App() {
                     <A2UIRenderer
                       messages={activeSection?.messages || []}
                       aiLabel={aiLabel}
-                      groupRelatedCards={false}
                     />
                     <details className="card clarification">
                       <summary>Need a little more clarity?</summary>

@@ -110,6 +110,23 @@ header {
   align-items: center;
   gap: 22px;
 }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid #dce5e6;
+  border-radius: 8px;
+  background: #f7faf9;
+  color: #28574e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.theme-toggle:hover {
+  background: #eaf3f0;
+}
 .pill {
   display: inline-flex;
   gap: 7px;
@@ -392,11 +409,11 @@ main {
 }
 .chips span {
   font-size: 10px;
-  background: #f7f9fa;
-  border: 1px solid #e9edef;
+  background: #e4ebea;
+  border: 1px solid #cbd7d5;
   padding: 5px 9px;
   border-radius: 5px;
-  color: #6e7e87;
+  color: #354c53;
 }
 .disclaimer {
   display: flex;
@@ -821,7 +838,7 @@ input[type="checkbox"] {
 }
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 1.8fr 1fr;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   gap: 23px;
 }
 .summary {
@@ -916,22 +933,36 @@ input[type="checkbox"] {
   font-size: 9px;
   color: #658475;
 }
+.value-row .value-explanation {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #52656c;
+  padding-top: 2px;
+}
 .term {
-  border-bottom: 1px solid #e9eeed;
-  padding: 13px 0;
+  margin-top: 10px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dce7e3;
+  border-radius: 8px;
+  background: #f7faf9;
 }
 .term summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 550;
   cursor: pointer;
   color: #477467;
+  padding: 12px 16px;
 }
 .term p {
-  font-size: 11px;
-  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0 16px 15px;
 }
 blockquote {
   margin: 15px 0;
@@ -957,18 +988,22 @@ blockquote small {
   margin-bottom: 4px;
 }
 .question-cta {
-  padding: 23px;
+  padding: 26px;
   background: #edf4f3;
+  border: 1px solid #d8e8e3;
   border-radius: 10px;
-  color: #428271;
+  color: #285f54;
+  margin-top: 4px;
 }
 .question-cta h2 {
   margin: 10px 0;
+  color: #203b49;
 }
 .question-cta p {
-  font-size: 12px;
-  color: #789088;
-  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #526b65;
+  margin: 0 0 14px;
 }
 .section-nav {
   display: flex;
@@ -987,7 +1022,7 @@ blockquote small {
 }
 .detail-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 25px;
 }
 .original-panel pre {
@@ -1141,7 +1176,7 @@ blockquote small {
   .upload-layout,
   .dashboard-grid,
   .review-grid {
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 18px;
   }
   .upload-card {
@@ -1371,6 +1406,207 @@ blockquote small {
   }
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #111a20;
+}
+html[data-theme="dark"] body {
+  color: #d6e1e5;
+  background: #111a20;
+}
+.theme-dark {
+  color: #d6e1e5;
+  background: #111a20;
+}
+.theme-dark h1,
+.theme-dark h2,
+.theme-dark h3,
+.theme-dark .brand {
+  color: #e6eff1;
+}
+.theme-dark header,
+.theme-dark .steps,
+.theme-dark footer,
+.theme-dark .card,
+.theme-dark .upload-card,
+.theme-dark .how-card,
+.theme-dark .privacy,
+.theme-dark .completion-card,
+.theme-dark .text-card,
+.theme-dark .finding,
+.theme-dark .summary,
+.theme-dark .question,
+.theme-dark .notice,
+.theme-dark .correction-panel,
+.theme-dark .ambiguity-summary,
+.theme-dark .reviewed-summary,
+.theme-dark .issue-list,
+.theme-dark .confirm-banner,
+.theme-dark .original-panel,
+.theme-dark .detail-grid > *,
+.theme-dark .questions-grid > *,
+.theme-dark .dashboard-grid > * {
+  background-color: #1b272e;
+  border-color: #34444b;
+  color: #d6e1e5;
+}
+.theme-dark .dashboard-grid > .stack {
+  background-color: transparent;
+  border-color: transparent;
+}
+.theme-dark .questions-grid > .stack {
+  background-color: transparent;
+  border-color: transparent;
+}
+.theme-dark .dropzone,
+.theme-dark .document-bar,
+.theme-dark .page-controls button,
+.theme-dark .sample-pill,
+.theme-dark .section-nav select,
+.theme-dark .question-tools,
+.theme-dark .demo-note,
+.theme-dark .issue-item,
+.theme-dark .full-text-editor,
+.theme-dark .value-row,
+.theme-dark .term,
+.theme-dark .finding-wrapper,
+.theme-dark .topic-list li {
+  background-color: #202e35;
+  border-color: #3a4a51;
+  color: #d6e1e5;
+}
+.theme-dark .theme-toggle,
+.theme-dark .btn.secondary,
+.theme-dark .file-tag,
+.theme-dark input,
+.theme-dark textarea,
+.theme-dark select,
+.theme-dark .text-card textarea,
+.theme-dark .correction-panel input,
+.theme-dark .question input {
+  background-color: #172228;
+  border-color: #465a62;
+  color: #e0eaed;
+}
+.theme-dark input::placeholder,
+.theme-dark textarea::placeholder {
+  color: #9aabb1;
+}
+.theme-dark .muted,
+.theme-dark .card p,
+.theme-dark .page-heading > p,
+.theme-dark .title-row p,
+.theme-dark .center-page > p,
+.theme-dark .editor-tip,
+.theme-dark .document-bar > span,
+.theme-dark .mini-label,
+.theme-dark .prototype-label,
+.theme-dark footer,
+.theme-dark .step,
+.theme-dark .small,
+.theme-dark .finding p,
+.theme-dark .question-list > p {
+  color: #aebdc2;
+}
+.theme-dark .step-number,
+.theme-dark .sample-selector,
+.theme-dark .meta-badges,
+.theme-dark .category-badge,
+.theme-dark .mock-badge,
+.theme-dark .review-document,
+.theme-dark .original-panel pre {
+  background-color: #172228;
+  color: #d6e1e5;
+  border-color: #3a4a51;
+}
+.theme-dark .step.active,
+.theme-dark .step.done {
+  color: #9bdac8;
+}
+.theme-dark .step.done .step-number {
+  background-color: #255448;
+  border-color: #3d7769;
+  color: #ecf8f2;
+}
+.theme-dark .topic-list li {
+  background-color: #1b272e;
+}
+.theme-dark .pill,
+.theme-dark .status-badge,
+.theme-dark .value-status,
+.theme-dark .value-status.highlight,
+.theme-dark .status-badge.highlight,
+.theme-dark .category-badge,
+.theme-dark .sample-pill:hover,
+.theme-dark .question.selected {
+  background-color: #203b36;
+  border-color: #38665a;
+  color: #b8e0d0;
+}
+.theme-dark .status-badge.caution,
+.theme-dark .value-status.caution,
+.theme-dark .uncertainty-marker {
+  background-color: #40351f;
+  border-color: #806632;
+  color: #f1d28c;
+}
+.theme-dark .theme-toggle:hover,
+.theme-dark .btn.secondary:hover {
+  background-color: #263a40;
+}
+.theme-dark .privacy p,
+.theme-dark .privacy div > span {
+  color: #c3d2cc;
+}
+.theme-dark .privacy h3 {
+  color: #e0eee7;
+}
+.theme-dark .question-cta {
+  background: #20332f;
+  border-color: #3d6258;
+  color: #b8e0d0;
+  padding: 26px;
+}
+.theme-dark .question-cta h2 {
+  color: #e6f1ed;
+}
+.theme-dark .question-cta p {
+  color: #c1d2cc;
+}
+.theme-dark .question-cta .text-button {
+  color: #9adbc5;
+}
+.theme-dark .value-row .value-explanation {
+  color: #c4d2d6;
+}
+.theme-dark .chips span {
+  background: #142027;
+  border-color: #3b4e54;
+  color: #d5e2e3;
+}
+.theme-dark .btn {
+  color: #fff;
+}
+.theme-dark a,
+.theme-dark .text-button,
+.theme-dark .term summary,
+.theme-dark .full-text-editor summary {
+  color: #83cbb6;
+}
+.theme-dark .step-line,
+.theme-dark .header-divider {
+  background: #34444b;
+}
+.sample-selector,
+.demo-note,
+.theme-dark .sample-selector,
+.theme-dark .demo-note {
+  background-color: transparent;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
 /* WCAG 2.2 AA accessibility enhancements & dynamic A2UI component styles */
 .skip-link {
   position: fixed;
@@ -1465,7 +1701,7 @@ blockquote small {
 }
 .term summary {
   min-height: 44px;
-  padding: 6px 0;
+  padding: 10px 16px;
 }
 
 /* Finding & NumericalValue badges (icon + text, never color alone) */
@@ -1875,4 +2111,92 @@ blockquote small {
   .title-row h1 {
     font-size: 25px;
   }
+}
+
+/* Keep warning and uncertainty content readable on dark surfaces. */
+.theme-dark .notice,
+.theme-dark .confirm-banner,
+.theme-dark .ambiguity-summary,
+.theme-dark .correction-panel,
+.theme-dark .review-gate-note {
+  background-color: #302b20;
+  border-color: #78643a;
+  color: #f0dfb4;
+}
+.theme-dark .notice h3,
+.theme-dark .notice p,
+.theme-dark .confirm-banner p,
+.theme-dark .ambiguity-summary h2,
+.theme-dark .ambiguity-summary p,
+.theme-dark .correction-panel p,
+.theme-dark .review-gate-note {
+  color: #f0dfb4 !important;
+}
+.theme-dark .amber,
+.theme-dark .status-badge.caution,
+.theme-dark .value-status.caution,
+.theme-dark .finding-icon.caution,
+.theme-dark .mock-badge {
+  background-color: #3b3321;
+  border-color: #78643a;
+  color: #f2dda3;
+}
+.theme-dark .uncertainty-marker {
+  background-color: #4a3d22;
+  border-color: #c6a454;
+  color: #ffe8a6;
+  text-decoration-color: #f0d27e;
+}
+.theme-dark .uncertainty-marker.corrected,
+.theme-dark .reviewed-summary {
+  background-color: #20372f;
+  border-color: #4f806d;
+  color: #c4ead5;
+}
+.theme-dark .reviewed-summary h2,
+.theme-dark .reviewed-summary p,
+.theme-dark .legend-corrected {
+  color: #c4ead5;
+}
+.theme-dark .correction-panel label,
+.theme-dark .full-text-editor label,
+.theme-dark .marker-legend,
+.theme-dark .review-status {
+  color: #d6e1e5 !important;
+}
+.theme-dark .uncertainty-marker:focus-visible {
+  outline-color: #f0d27e;
+  box-shadow: 0 0 0 6px #4a3d22;
+}
+.theme-dark .issue-item.active {
+  color: #e6eff1;
+}
+
+/* Keep report explanations easy to read in both themes. */
+.summary p,
+.finding p:not(.source-inline),
+.term p,
+.value-explanation,
+.card > p:not(.muted),
+.clarification p {
+  color: #111827;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.value-row,
+.value-row strong,
+.value-source,
+.value-row .value-status {
+  font-size: 14px;
+}
+.value-head {
+  font-size: 12px;
+}
+.theme-dark .summary p,
+.theme-dark .finding p:not(.source-inline),
+.theme-dark .term p,
+.theme-dark .value-explanation,
+.theme-dark .card > p:not(.muted),
+.theme-dark .clarification p {
+  color: #fff;
 }
