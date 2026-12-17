@@ -41,7 +41,7 @@ Medical reports frequently contain unfamiliar terminology, abbreviations, numeri
 | **Frontend**       | React, TypeScript, Vite                      | 8-screen workflow, temporary session state, WCAG 2.2 AA-aligned UI, allowlisted A2UI renderer                                                 |
 | **Backend**        | Python FastAPI, Pydantic                     | File validation, extraction orchestration, schema enforcement, temporary-file cleanup                                                         |
 | **Document & OCR** | `pypdf`, PyMuPDF, Pillow, Tesseract OCR      | Digital PDF extraction, 300-DPI scanned page OCR, and direct JPG/JPEG/PNG OCR (`eng`)                                                         |
-| **AI Integration** | Google Gemini (`gemini-flash-latest`) / Mock | Configurable provider generating schema-constrained A2UI JSON and clinician questions                                                         |
+| **AI Integration** | Groq API | Configurable provider generating schema-constrained A2UI JSON and clinician questions                                                         |
 | **UI Protocol**    | A2UI (Agent-to-User Interface)               | Deterministic rendering via `SummaryCard`, `FindingCard`, `TerminologyCard`, `NumericalValueCard`, `InformationCard`, and `UncertaintyNotice` |
 
 _Privacy by design:_ The application runs as a stateless, temporary-session workflow with immediate temporary-file deletion and no persistent medical report storage.
